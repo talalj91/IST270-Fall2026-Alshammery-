@@ -1,0 +1,27 @@
+
+
+-- IST 270 - Starlight Cinemas
+-- DUPLICATE TICKET CONSTRAINT TEST
+
+BEGIN;
+
+INSERT INTO tickets
+    (showtime_id, seat_id, customer_id, price_paid, purchased_at)
+SELECT
+    showtime_id,
+    seat_id,
+    customer_id,
+    price_paid,
+    purchased_at
+FROM tickets
+ORDER BY ticket_id
+LIMIT 1;
+
+-- EXPECTED ERROR: SQLSTATE 23505
+-- Constraint: tickets_showtime_id_seat_id_key
+
+ROLLBACK;
+
+-- Expected ticket count: 60456
+SELECT COUNT(*) AS ticket_count
+FROM tickets;
